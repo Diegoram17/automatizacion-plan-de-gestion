@@ -1,0 +1,10 @@
+{
+  "name": "@plan/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Contrato de datos compartido entre el front y el back",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}
