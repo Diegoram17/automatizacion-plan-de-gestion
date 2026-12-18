@@ -1,0 +1,13 @@
+{
+  "name": "automatizacion-plan-de-gestion",
+  "private": true,
+  "workspaces": [
+    "shared"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "typescript": "~6.0"
+  }
+}
