@@ -23,6 +23,18 @@ Sirve a cualquier unidad que deba alinear su plan con los objetivos de una organ
   - [0002: Plan como documento JSON con versión](docs/adr/0002-plan-como-json-con-version.md)
   - [0003: JWT en localStorage](docs/adr/0003-jwt-en-localstorage.md)
 
+## Cómo correr en local
+
+Requisitos: Node.js 24 LTS.
+
+```bash
+cd frontend
+npm install
+npm start
+```
+
+La aplicación queda disponible en `http://localhost:4200`.
+
 ## Forma de trabajo
 
 El avance se organiza en hitos (milestones de GitHub), del contrato de datos al despliegue.
