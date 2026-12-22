@@ -1,0 +1,13 @@
+<div class="backdrop" (click)="closed.emit()"></div>
+<dialog open aria-modal="true" aria-labelledby="dialog-heading">
+  <h2 id="dialog-heading">{{ heading() }}</h2>
+  <ng-content />
+  <div class="actions">
+    @if (confirmText()) {
+      <button type="button" (click)="closed.emit()">Cancelar</button>
+      <button type="button" class="primary" (click)="confirmed.emit()">{{ confirmText() }}</button>
+    } @else {
+      <button type="button" class="primary" (click)="closed.emit()">Entendido</button>
+    }
+  </div>
+</dialog>
