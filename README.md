@@ -4,7 +4,9 @@ Aplicación web que guía un taller de planificación estratégica en 6 pasos: a
 
 Sirve a cualquier unidad que deba alinear su plan con los objetivos de una organización mayor: el local de una franquicia, una sucursal, un área o una facultad. El ejemplo incluido es un local de una franquicia de pollerías inventada; todos los datos del repositorio son ficticios.
 
-> **Estado:** en desarrollo. Por ahora el repositorio contiene la documentación base (hito 0).
+> **Estado:** en desarrollo (hito 2). Ya funciona la navegación por los 6 pasos; el contenido de cada paso se agrega en las próximas historias.
+
+**Demo:** https://automatizacion-plan-de-gestion.vercel.app
 
 ## Stack previsto
 
