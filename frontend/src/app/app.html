@@ -1,8 +1,20 @@
 <header>
   <h1>{{ title() }}</h1>
+  <button type="button" (click)="confirmingReset.set(true)">Reiniciar plan</button>
 </header>
 <main>
   <app-stepper>
     <router-outlet />
   </app-stepper>
 </main>
+
+@if (confirmingReset()) {
+  <app-dialog
+    heading="¿Reiniciar el plan?"
+    confirmText="Reiniciar"
+    (closed)="confirmingReset.set(false)"
+    (confirmed)="reset()"
+  >
+    <p>Se borrará todo lo avanzado y se cargará el plan de ejemplo desde el paso 1.</p>
+  </app-dialog>
+}
