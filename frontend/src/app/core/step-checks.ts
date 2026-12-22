@@ -1,4 +1,6 @@
-import { InjectionToken } from '@angular/core';
+import { inject, InjectionToken } from '@angular/core';
+import { fodaCheck } from '../pages/foda/foda-check';
+import { PlanService } from './plan.service';
 import { StepPath } from './steps';
 
 /** Revisión de un paso antes de avanzar al siguiente. */
@@ -19,12 +21,15 @@ const empty: StepCheck = {
 
 /** Revisión de cada paso. Cada HU de paso reemplaza la suya (HU-05 a HU-09). */
 export const STEP_CHECKS = new InjectionToken<Record<StepPath, StepCheck>>('STEP_CHECKS', {
-  factory: () => ({
-    foda: empty,
-    estrategias: empty,
-    objetivos: empty,
-    indicadores: empty,
-    iniciativas: empty,
-    'cuadro-de-mando': empty,
-  }),
+  factory: () => {
+    const plan = inject(PlanService).plan;
+    return {
+      foda: fodaCheck(plan),
+      estrategias: empty,
+      objetivos: empty,
+      indicadores: empty,
+      iniciativas: empty,
+      'cuadro-de-mando': empty,
+    };
+  },
 });

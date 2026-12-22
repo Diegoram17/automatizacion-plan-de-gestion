@@ -24,6 +24,14 @@ export class PlanService {
     );
   }
 
+  /** Marca o desmarca un factor como elegido. */
+  toggleFactor(id: string): void {
+    this.plan.update((plan) => ({
+      ...plan,
+      factors: plan.factors.map((f) => (f.id === id ? { ...f, selected: !f.selected } : f)),
+    }));
+  }
+
   /** Vuelve al plan de ejemplo y al paso 1. */
   reset(): void {
     this.plan.set(examplePlan());
