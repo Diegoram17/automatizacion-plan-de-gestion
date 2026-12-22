@@ -1,0 +1,52 @@
+<p class="intro">Elige los factores internos y externos que describen a tu unidad.</p>
+
+<section class="matrix" aria-label="Matriz FODA">
+  <h3>Matriz FODA</h3>
+  <p class="hint">Se arma con lo que eliges abajo.</p>
+  <div class="matrix-grid">
+    @for (type of types; track type) {
+      <div class="quadrant" [class]="'type-' + type">
+        <h4>
+          {{ names[type] }}
+          <span class="count">{{ selected(type).length }}</span>
+        </h4>
+        @if (selected(type).length) {
+          <ul>
+            @for (factor of selected(type); track factor.id) {
+              <li><strong>{{ factor.id }}</strong> {{ factor.description }}</li>
+            }
+          </ul>
+        } @else {
+          <p class="empty">Aún no eliges ninguna.</p>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<section>
+  <h3>Elige los factores</h3>
+  <p class="hint">Haz clic en una tarjeta para elegirla o quitarla.</p>
+  <div class="columns">
+    @for (type of types; track type) {
+      <div class="column">
+        <h4 [class]="'type-' + type">{{ names[type] }}</h4>
+        @for (factor of factors()[type]; track factor.id) {
+          <button
+            type="button"
+            class="card"
+            [class.selected]="factor.selected"
+            [attr.aria-pressed]="factor.selected"
+            (click)="toggle(factor.id)"
+          >
+            <span class="check" aria-hidden="true"></span>
+            <span>
+              <strong class="code">{{ factor.id }}</strong>
+              {{ factor.description }}
+            </span>
+          </button>
+        }
+      </div>
+    }
+  </div>
+</section>
