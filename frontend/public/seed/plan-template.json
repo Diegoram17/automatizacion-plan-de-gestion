@@ -5,6 +5,7 @@
     { "id": "F2", "type": "F", "description": "Ubicación en una avenida comercial con alto tránsito peatonal.", "selected": false },
     { "id": "F3", "type": "F", "description": "Personal de cocina con experiencia en el manejo del horno a leña.", "selected": false },
     { "id": "F4", "type": "F", "description": "Acceso a la marca y a las campañas publicitarias de la franquicia.", "selected": false },
+    { "id": "F5", "type": "F", "description": "Demanda estable de pollo durante todo el año, que da volumen para negociar con proveedores.", "selected": false },
     { "id": "D1", "type": "D", "description": "Tiempos de espera altos en horas punta, sobre todo los fines de semana.", "selected": false },
     { "id": "D2", "type": "D", "description": "Alta rotación del personal de atención en salón.", "selected": false },
     { "id": "D3", "type": "D", "description": "Registro manual del inventario, que genera mermas y quiebres de stock.", "selected": false },
@@ -21,7 +22,7 @@
   "strategies": [
     {
       "id": "E01",
-      "objectiveCode": "OER07",
+      "objectiveCode": "OER01",
       "description": "Lanzar un menú ejecutivo de almuerzo dirigido a las oficinas y condominios nuevos de la zona.",
       "origin": "F2 × O2",
       "quadrants": ["FO"],
@@ -30,7 +31,7 @@
     },
     {
       "id": "E02",
-      "objectiveCode": "OER01",
+      "objectiveCode": "OER02",
       "description": "Incorporar a la carta guarniciones y ensaladas más saludables sin cambiar la receta de la casa.",
       "origin": "F1 × O4",
       "quadrants": ["FO"],
@@ -39,7 +40,7 @@
     },
     {
       "id": "E03",
-      "objectiveCode": "OER05",
+      "objectiveCode": "OER04",
       "description": "Formalizar un protocolo de higiene y de control de temperaturas en cocina que cumpla las exigencias sanitarias.",
       "origin": "F3 × A3",
       "quadrants": ["FA"],
@@ -48,7 +49,7 @@
     },
     {
       "id": "E04",
-      "objectiveCode": "OER02",
+      "objectiveCode": "OER03",
       "description": "Reforzar la presencia del local en redes sociales con las campañas de la franquicia para enfrentar a la competencia.",
       "origin": "F4 × A1 / D4 × A1",
       "quadrants": ["FA", "DA"],
@@ -57,7 +58,7 @@
     },
     {
       "id": "E05",
-      "objectiveCode": "OER06",
+      "objectiveCode": "OER05",
       "description": "Separar una línea de despacho para los pedidos de delivery y para llevar en horas punta.",
       "origin": "D1 × O1",
       "quadrants": ["DO"],
@@ -66,49 +67,58 @@
     },
     {
       "id": "E06",
-      "objectiveCode": "OER03",
-      "description": "Implementar un inventario digital y acordar compras programadas con proveedores avícolas locales.",
-      "origin": "D3 × O3",
-      "quadrants": ["DO"],
-      "factorIds": ["D3", "O3"],
+      "objectiveCode": "OER07",
+      "description": "Acordar compras programadas con proveedores avícolas locales.",
+      "origin": "F5 × O3",
+      "quadrants": ["FO"],
+      "factorIds": ["F5", "O3"],
       "selected": false
     },
     {
       "id": "E07",
-      "objectiveCode": "OER08",
+      "objectiveCode": "OER06",
       "description": "Controlar las porciones y las mermas de pollo, carbón y aceite para amortiguar el alza de precios.",
-      "origin": "D3 × A2",
-      "quadrants": ["DA"],
-      "factorIds": ["D3", "A2"],
+      "origin": "F3 × A2",
+      "quadrants": ["FA"],
+      "factorIds": ["F3", "A2"],
       "selected": false
     },
     {
       "id": "E08",
-      "objectiveCode": "OER04",
+      "objectiveCode": "OER08",
       "description": "Implementar un plan de capacitación e incentivos que reduzca la rotación del personal de salón frente a la competencia.",
       "origin": "D2 × A1",
       "quadrants": ["DA"],
       "factorIds": ["D2", "A1"],
       "selected": false
+    },
+    {
+      "id": "E09",
+      "objectiveCode": "OER06",
+      "description": "Implementar un inventario digital que evite mermas y quiebres de stock ante el alza de precios de los insumos.",
+      "origin": "D3 × A2",
+      "quadrants": ["DA"],
+      "factorIds": ["D3", "A2"],
+      "selected": false
     }
   ],
   "objectives": [
-    { "id": "OB01", "objectiveCode": "OER01", "description": "Elevar la satisfacción de los clientes del local con la carta y la atención en salón.", "selected": false },
-    { "id": "OB02", "objectiveCode": "OER01", "description": "Lograr que los clientes califiquen como buena o muy buena su experiencia en el local.", "selected": false },
-    { "id": "OB03", "objectiveCode": "OER02", "description": "Aumentar el número de clientes del local en su zona de influencia.", "selected": false },
-    { "id": "OB04", "objectiveCode": "OER02", "description": "Posicionar el local como la pollería de referencia de su zona en redes sociales.", "selected": false },
-    { "id": "OB05", "objectiveCode": "OER03", "description": "Asegurar el abastecimiento de pollo con acuerdos estables con proveedores locales.", "selected": false },
-    { "id": "OB06", "objectiveCode": "OER03", "description": "Programar las compras con proveedores locales para obtener mejores condiciones.", "selected": false },
-    { "id": "OB07", "objectiveCode": "OER04", "description": "Reducir la rotación del personal de salón con capacitación e incentivos.", "selected": false },
-    { "id": "OB08", "objectiveCode": "OER04", "description": "Mejorar el clima laboral y la permanencia del personal del local.", "selected": false },
-    { "id": "OB09", "objectiveCode": "OER05", "description": "Cumplir en todo momento el protocolo de higiene y de preparación de la franquicia.", "selected": false },
-    { "id": "OB10", "objectiveCode": "OER05", "description": "Garantizar una calidad constante del producto en cada turno.", "selected": false },
-    { "id": "OB11", "objectiveCode": "OER06", "description": "Reducir el tiempo de despacho de los pedidos en horas punta.", "selected": false },
-    { "id": "OB12", "objectiveCode": "OER06", "description": "Atender sin demoras los pedidos de delivery y para llevar de los fines de semana.", "selected": false },
-    { "id": "OB13", "objectiveCode": "OER07", "description": "Incrementar los ingresos del local con nuevas líneas de venta.", "selected": false },
-    { "id": "OB14", "objectiveCode": "OER07", "description": "Mejorar el margen del local con productos de mayor rotación.", "selected": false },
-    { "id": "OB15", "objectiveCode": "OER08", "description": "Reducir la merma de pollo, carbón y aceite en la cocina.", "selected": false },
-    { "id": "OB16", "objectiveCode": "OER08", "description": "Controlar el inventario de insumos para evitar mermas y quiebres de stock.", "selected": false }
+    { "id": "OB01", "objectiveCode": "OER01", "description": "Incrementar los ingresos del local con nuevas líneas de venta.", "selected": false },
+    { "id": "OB02", "objectiveCode": "OER01", "description": "Mejorar el margen del local con productos de mayor rotación.", "selected": false },
+    { "id": "OB03", "objectiveCode": "OER02", "description": "Elevar la satisfacción de los clientes del local con la carta y la atención en salón.", "selected": false },
+    { "id": "OB04", "objectiveCode": "OER02", "description": "Lograr que los clientes califiquen como buena o muy buena su experiencia en el local.", "selected": false },
+    { "id": "OB05", "objectiveCode": "OER03", "description": "Aumentar el número de clientes del local en su zona de influencia.", "selected": false },
+    { "id": "OB06", "objectiveCode": "OER03", "description": "Posicionar el local como la pollería de referencia de su zona en redes sociales.", "selected": false },
+    { "id": "OB07", "objectiveCode": "OER04", "description": "Cumplir en todo momento el protocolo de higiene y de preparación de la franquicia.", "selected": false },
+    { "id": "OB08", "objectiveCode": "OER04", "description": "Garantizar una calidad constante del producto en cada turno.", "selected": false },
+    { "id": "OB09", "objectiveCode": "OER05", "description": "Reducir el tiempo de despacho de los pedidos en horas punta.", "selected": false },
+    { "id": "OB10", "objectiveCode": "OER05", "description": "Atender sin demoras los pedidos de delivery y para llevar de los fines de semana.", "selected": false },
+    { "id": "OB11", "objectiveCode": "OER06", "description": "Reducir la merma de pollo, carbón y aceite en la cocina.", "selected": false },
+    { "id": "OB12", "objectiveCode": "OER06", "description": "Controlar el inventario de insumos para evitar mermas y quiebres de stock.", "selected": false },
+    { "id": "OB13", "objectiveCode": "OER07", "description": "Asegurar el abastecimiento de pollo con acuerdos estables con proveedores locales.", "selected": false },
+    { "id": "OB14", "objectiveCode": "OER07", "description": "Programar las compras con proveedores locales para obtener mejores condiciones.", "selected": false },
+    { "id": "OB15", "objectiveCode": "OER08", "description": "Reducir la rotación del personal de salón con capacitación e incentivos.", "selected": false },
+    { "id": "OB16", "objectiveCode": "OER08", "description": "Mejorar el clima laboral y la permanencia del personal del local.", "selected": false }
   ],
   "indicators": [
     {
@@ -131,7 +141,7 @@
       "unit": "%",
       "type": "Resultado",
       "baseline": "0",
-      "targets": ["8", "12", "15"],
+      "targets": ["8", "11", "13"],
       "responsible": "Administración del local",
       "selected": false
     },
@@ -185,7 +195,7 @@
     },
     {
       "id": "I07",
-      "strategyId": "E06",
+      "strategyId": "E09",
       "name": "Implementación del inventario digital",
       "formula": "Fase del inventario digital concluida en el año",
       "unit": "fase",
@@ -230,6 +240,30 @@
       "targets": ["45", "35", "25"],
       "responsible": "Recursos humanos",
       "selected": false
+    },
+    {
+      "id": "I11",
+      "strategyId": "E01",
+      "name": "Margen operativo del local",
+      "formula": "(Utilidad operativa del local / Ventas totales del local) × 100",
+      "unit": "%",
+      "type": "Resultado",
+      "baseline": "10",
+      "targets": ["11", "13", "15"],
+      "responsible": "Administración del local",
+      "selected": false
+    },
+    {
+      "id": "I12",
+      "strategyId": "E04",
+      "name": "Clientes atendidos al mes",
+      "formula": "N.° de clientes atendidos en el mes en salón, delivery y para llevar",
+      "unit": "clientes por mes",
+      "type": "Resultado",
+      "baseline": "6000",
+      "targets": ["6600", "7300", "8100"],
+      "responsible": "Marketing local",
+      "selected": false
     }
   ],
   "initiatives": [
@@ -248,6 +282,8 @@
     { "id": "N13", "indicatorId": "I09", "name": "Estandarizar las porciones con balanza en la línea de despacho.", "responsible": "Cocina", "years": [true, false, false], "selected": false },
     { "id": "N14", "indicatorId": "I09", "name": "Registrar cada día las mermas por insumo.", "responsible": "Cocina", "years": [true, true, true], "selected": false },
     { "id": "N15", "indicatorId": "I10", "name": "Implementar un plan de incentivos por desempeño y permanencia.", "responsible": "Recursos humanos", "years": [true, true, true], "selected": false },
-    { "id": "N16", "indicatorId": "I10", "name": "Dar un programa de inducción a cada nuevo ingreso.", "responsible": "Recursos humanos", "years": [true, true, true], "selected": false }
+    { "id": "N16", "indicatorId": "I10", "name": "Dar un programa de inducción a cada nuevo ingreso.", "responsible": "Recursos humanos", "years": [true, true, true], "selected": false },
+    { "id": "N17", "indicatorId": "I11", "name": "Revisar cada mes los costos y los precios de la carta.", "responsible": "Administración del local", "years": [true, true, true], "selected": false },
+    { "id": "N18", "indicatorId": "I12", "name": "Registrar en caja el número de clientes atendidos por canal.", "responsible": "Administración del local", "years": [true, true, true], "selected": false }
   ]
 }

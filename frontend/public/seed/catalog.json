@@ -2,43 +2,43 @@
   "objectives": [
     {
       "code": "OER01",
-      "description": "Aumentar la satisfacción de los clientes con el producto y el servicio.",
-      "perspective": "Resultados"
+      "description": "Mejorar la rentabilidad de las unidades de negocio.",
+      "perspective": "Financiera"
     },
     {
       "code": "OER02",
-      "description": "Incrementar la participación de la organización en el mercado de su zona.",
-      "perspective": "Resultados"
+      "description": "Aumentar la satisfacción de los clientes con el producto y el servicio.",
+      "perspective": "Clientes"
     },
     {
       "code": "OER03",
-      "description": "Fortalecer la relación con los proveedores locales.",
-      "perspective": "Grupos de interés"
+      "description": "Incrementar la participación de la organización en el mercado de su zona.",
+      "perspective": "Clientes"
     },
     {
       "code": "OER04",
-      "description": "Mejorar el compromiso y el bienestar del personal.",
-      "perspective": "Grupos de interés"
-    },
-    {
-      "code": "OER05",
       "description": "Estandarizar los procesos de preparación y de control de calidad.",
       "perspective": "Procesos internos"
     },
     {
-      "code": "OER06",
+      "code": "OER05",
       "description": "Reducir los tiempos de atención en salón y en delivery.",
       "perspective": "Procesos internos"
     },
     {
+      "code": "OER06",
+      "description": "Optimizar el uso de los insumos y reducir las mermas.",
+      "perspective": "Procesos internos"
+    },
+    {
       "code": "OER07",
-      "description": "Mejorar la rentabilidad de las unidades de negocio.",
-      "perspective": "Financiera y recursos"
+      "description": "Fortalecer la relación con los proveedores locales.",
+      "perspective": "Personal y proveedores"
     },
     {
       "code": "OER08",
-      "description": "Optimizar el uso de los insumos y reducir las mermas.",
-      "perspective": "Financiera y recursos"
+      "description": "Mejorar el compromiso y el bienestar del personal.",
+      "perspective": "Personal y proveedores"
     }
   ],
   "units": [

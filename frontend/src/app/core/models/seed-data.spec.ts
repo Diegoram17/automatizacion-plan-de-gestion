@@ -8,10 +8,10 @@ const catalog = catalogJson as Catalog;
 const plan = planJson as PlanData;
 
 const perspectives: Perspective[] = [
-  'Resultados',
-  'Grupos de interés',
+  'Financiera',
+  'Clientes',
   'Procesos internos',
-  'Financiera y recursos',
+  'Personal y proveedores',
 ];
 const factorTypes: FactorType[] = ['F', 'D', 'O', 'A'];
 const quadrants: Quadrant[] = ['FO', 'FA', 'DO', 'DA'];
