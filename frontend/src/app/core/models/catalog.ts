@@ -1,9 +1,9 @@
 /** Perspectiva del cuadro de mando integral a la que pertenece un objetivo de la organización. */
 export type Perspective =
-  | 'Resultados'
-  | 'Grupos de interés'
+  | 'Financiera'
+  | 'Clientes'
   | 'Procesos internos'
-  | 'Financiera y recursos';
+  | 'Personal y proveedores';
 
 /** Objetivo estratégico de la organización, por ejemplo "OER01". */
 export interface StrategicObjective {
