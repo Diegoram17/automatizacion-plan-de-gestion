@@ -7,6 +7,7 @@ describe('stepGuard', () => {
   let router: Router;
 
   beforeEach(() => {
+    localStorage.clear();
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
     router = TestBed.inject(Router);
   });

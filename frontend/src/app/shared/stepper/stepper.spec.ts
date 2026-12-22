@@ -24,6 +24,7 @@ describe('Stepper', () => {
     (fixture.nativeElement as HTMLElement).querySelector('dialog')?.textContent ?? '';
 
   beforeEach(async () => {
+    localStorage.clear();
     TestBed.configureTestingModule({
       providers: [
         provideRouter(routes),
