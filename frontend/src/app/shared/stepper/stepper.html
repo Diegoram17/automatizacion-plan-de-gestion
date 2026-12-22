@@ -1,0 +1,67 @@
+<nav aria-label="Pasos del taller">
+  <ol>
+    @for (step of steps; track step.path; let i = $index) {
+      <li [class.current]="i === current()" [class.reached]="i <= maxReached()">
+        @if (i <= maxReached()) {
+          <a [routerLink]="['/', step.path]" [attr.aria-current]="i === current() ? 'step' : null">
+            <span class="number">{{ i + 1 }}</span>
+            {{ step.title }}
+          </a>
+        } @else {
+          <span class="number">{{ i + 1 }}</span>
+          {{ step.title }}
+        }
+      </li>
+    }
+  </ol>
+</nav>
+
+<section>
+  <h2>{{ steps[current()].title }}</h2>
+  <ng-content />
+</section>
+
+<div class="buttons">
+  <button type="button" (click)="previous()" [disabled]="current() === 0">Anterior</button>
+  <button type="button" class="primary" (click)="next()">
+    {{ isLast() ? 'Descargar plan en Excel' : 'Siguiente' }}
+  </button>
+</div>
+
+@if (prompt(); as p) {
+  @if (p.kind === 'errors') {
+    <app-dialog heading="Falta completar este paso" (closed)="prompt.set(null)">
+      <ul>
+        @for (error of p.errors; track $index) {
+          <li>{{ error }}</li>
+        }
+      </ul>
+    </app-dialog>
+  } @else {
+    <app-dialog
+      heading="¿Seguro que deseas continuar?"
+      confirmText="Continuar"
+      (closed)="prompt.set(null)"
+      (confirmed)="confirm()"
+    >
+      @if (p.summary) {
+        <p>{{ p.summary }}</p>
+      }
+      @if (p.pending.length) {
+        <div class="note">
+          <strong>Hay campos sin completar.</strong>
+          Puedes continuar y volver luego a llenarlos:
+          <ul>
+            @for (item of p.pending; track $index) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </div>
+      }
+      <p>
+        Pasarás a <strong>{{ steps[current() + 1].title }}</strong>. Podrás volver con el botón
+        Anterior.
+      </p>
+    </app-dialog>
+  }
+}
