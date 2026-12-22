@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -35,11 +35,23 @@ export class Stepper {
     { initialValue: this.router.url },
   );
 
-  protected readonly current = computed(() => {
+  /** Índice del paso de la URL, o -1 si la URL no es un paso (por ejemplo, antes de redirigir). */
+  private readonly urlStep = computed(() => {
     const path = this.url().split(/[/?#]/)[1];
-    return Math.max(0, STEPS.findIndex((step) => step.path === path));
+    return STEPS.findIndex((step) => step.path === path);
   });
+  protected readonly current = computed(() => Math.max(0, this.urlStep()));
   protected readonly isLast = computed(() => this.current() === STEPS.length - 1);
+
+  constructor() {
+    // Recuerda el último paso visitado para volver a él al recargar.
+    effect(() => {
+      const index = this.urlStep();
+      if (index >= 0) {
+        this.stepper.visit(index);
+      }
+    });
+  }
 
   protected previous(): void {
     this.goTo(this.current() - 1);
