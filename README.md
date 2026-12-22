@@ -22,6 +22,7 @@ Sirve a cualquier unidad que deba alinear su plan con los objetivos de una organ
   - [0001: Stack tecnológico](docs/adr/0001-stack-tecnologico.md)
   - [0002: Plan como documento JSON con versión](docs/adr/0002-plan-como-json-con-version.md)
   - [0003: JWT en localStorage](docs/adr/0003-jwt-en-localstorage.md)
+  - [0004: Despliegue por capas](docs/adr/0004-despliegue-por-capas.md)
 
 ## Cómo correr en local
 
