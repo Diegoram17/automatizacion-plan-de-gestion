@@ -100,6 +100,69 @@
       "quadrants": ["DA"],
       "factorIds": ["D3", "A2"],
       "selected": false
+    },
+    {
+      "id": "E10",
+      "objectiveCode": "OER03",
+      "description": "Promocionar el local en redes sociales entre los vecinos y las oficinas de los edificios nuevos de la zona.",
+      "origin": "D4 × O2",
+      "quadrants": ["DO"],
+      "factorIds": ["D4", "O2"],
+      "selected": false
+    },
+    {
+      "id": "E11",
+      "objectiveCode": "OER07",
+      "description": "Coordinar los pedidos con los proveedores avícolas locales a partir de un registro diario del stock.",
+      "origin": "D3 × O3",
+      "quadrants": ["DO"],
+      "factorIds": ["D3", "O3"],
+      "selected": false
+    },
+    {
+      "id": "E12",
+      "objectiveCode": "OER05",
+      "description": "Habilitar pedidos anticipados con hora de recojo para las oficinas y condominios nuevos.",
+      "origin": "D1 × O2",
+      "quadrants": ["DO"],
+      "factorIds": ["D1", "O2"],
+      "selected": false
+    },
+    {
+      "id": "E13",
+      "objectiveCode": "OER03",
+      "description": "Ofrecer combos exclusivos para aplicaciones de delivery con el respaldo de las campañas de la franquicia.",
+      "origin": "F4 × O1",
+      "quadrants": ["FO"],
+      "factorIds": ["F4", "O1"],
+      "selected": false
+    },
+    {
+      "id": "E14",
+      "objectiveCode": "OER01",
+      "description": "Ofrecer combos familiares a precio accesible con la receta de la casa para sostener las ventas ante el menor gasto de las familias.",
+      "origin": "F1 × A4",
+      "quadrants": ["FA"],
+      "factorIds": ["F1", "A4"],
+      "selected": false
+    },
+    {
+      "id": "E15",
+      "objectiveCode": "OER04",
+      "description": "Capacitar en normas sanitarias a cada nuevo ingreso de salón antes de su primer turno.",
+      "origin": "D2 × A3",
+      "quadrants": ["DA"],
+      "factorIds": ["D2", "A3"],
+      "selected": false
+    },
+    {
+      "id": "E16",
+      "objectiveCode": "OER02",
+      "description": "Garantizar un tiempo máximo de espera en salón para retener a las familias que salen a comer con menos frecuencia.",
+      "origin": "D1 × A4",
+      "quadrants": ["DA"],
+      "factorIds": ["D1", "A4"],
+      "selected": false
     }
   ],
   "objectives": [
@@ -264,6 +327,90 @@
       "targets": ["6600", "7300", "8100"],
       "responsible": "Marketing local",
       "selected": false
+    },
+    {
+      "id": "I13",
+      "strategyId": "E10",
+      "name": "Clientes nuevos captados por redes sociales",
+      "formula": "N.° de clientes que usan por primera vez un cupón de redes sociales en el mes",
+      "unit": "clientes por mes",
+      "type": "Resultado",
+      "baseline": "0",
+      "targets": ["80", "150", "220"],
+      "responsible": "Marketing local",
+      "selected": false
+    },
+    {
+      "id": "I14",
+      "strategyId": "E11",
+      "name": "Pedidos a proveedores locales entregados a tiempo",
+      "formula": "(N.° de pedidos entregados en la fecha acordada / N.° de pedidos a proveedores locales) × 100",
+      "unit": "%",
+      "type": "Eficacia",
+      "baseline": "60",
+      "targets": ["75", "85", "95"],
+      "responsible": "Compras y almacén",
+      "selected": false
+    },
+    {
+      "id": "I15",
+      "strategyId": "E12",
+      "name": "Pedidos anticipados en hora punta",
+      "formula": "(N.° de pedidos anticipados en hora punta / N.° de pedidos en hora punta) × 100",
+      "unit": "%",
+      "type": "Producto",
+      "baseline": "0",
+      "targets": ["10", "20", "30"],
+      "responsible": "Atención en salón",
+      "selected": false
+    },
+    {
+      "id": "I16",
+      "strategyId": "E13",
+      "name": "Pedidos por aplicaciones de delivery",
+      "formula": "N.° de pedidos recibidos por aplicaciones de delivery en el mes",
+      "unit": "pedidos por mes",
+      "type": "Resultado",
+      "baseline": "500",
+      "targets": ["700", "900", "1100"],
+      "responsible": "Delivery",
+      "selected": false
+    },
+    {
+      "id": "I17",
+      "strategyId": "E14",
+      "name": "Combos familiares vendidos",
+      "formula": "N.° de combos familiares vendidos en el mes",
+      "unit": "combos por mes",
+      "type": "Resultado",
+      "baseline": "0",
+      "targets": ["300", "450", "600"],
+      "responsible": "Administración del local",
+      "selected": false
+    },
+    {
+      "id": "I18",
+      "strategyId": "E15",
+      "name": "Personal nuevo capacitado en normas sanitarias",
+      "formula": "(N.° de ingresos capacitados antes de su primer turno / N.° de ingresos del año) × 100",
+      "unit": "%",
+      "type": "Eficacia",
+      "baseline": "30",
+      "targets": ["80", "95", "100"],
+      "responsible": "Recursos humanos",
+      "selected": false
+    },
+    {
+      "id": "I19",
+      "strategyId": "E16",
+      "name": "Mesas atendidas dentro del tiempo garantizado",
+      "formula": "(N.° de mesas atendidas dentro del tiempo garantizado / N.° de mesas atendidas) × 100",
+      "unit": "%",
+      "type": "Eficacia",
+      "baseline": "55",
+      "targets": ["70", "80", "90"],
+      "responsible": "Atención en salón",
+      "selected": false
     }
   ],
   "initiatives": [
@@ -284,6 +431,13 @@
     { "id": "N15", "indicatorId": "I10", "name": "Implementar un plan de incentivos por desempeño y permanencia.", "responsible": "Recursos humanos", "years": [true, true, true], "selected": false },
     { "id": "N16", "indicatorId": "I10", "name": "Dar un programa de inducción a cada nuevo ingreso.", "responsible": "Recursos humanos", "years": [true, true, true], "selected": false },
     { "id": "N17", "indicatorId": "I11", "name": "Revisar cada mes los costos y los precios de la carta.", "responsible": "Administración del local", "years": [true, true, true], "selected": false },
-    { "id": "N18", "indicatorId": "I12", "name": "Registrar en caja el número de clientes atendidos por canal.", "responsible": "Administración del local", "years": [true, true, true], "selected": false }
+    { "id": "N18", "indicatorId": "I12", "name": "Registrar en caja el número de clientes atendidos por canal.", "responsible": "Administración del local", "years": [true, true, true], "selected": false },
+    { "id": "N19", "indicatorId": "I13", "name": "Publicar cupones de bienvenida para vecinos y oficinas cercanas.", "responsible": "Marketing local", "years": [true, true, true], "selected": false },
+    { "id": "N20", "indicatorId": "I14", "name": "Acordar con los proveedores un calendario semanal de entregas según el stock.", "responsible": "Compras y almacén", "years": [true, true, true], "selected": false },
+    { "id": "N21", "indicatorId": "I15", "name": "Habilitar un canal de mensajería para reservar pedidos con hora de recojo.", "responsible": "Administración del local", "years": [true, false, false], "selected": false },
+    { "id": "N22", "indicatorId": "I16", "name": "Lanzar un combo exclusivo para delivery en cada campaña de la franquicia.", "responsible": "Marketing local", "years": [true, true, true], "selected": false },
+    { "id": "N23", "indicatorId": "I17", "name": "Definir dos combos familiares con costo y margen controlados.", "responsible": "Administración del local", "years": [true, true, false], "selected": false },
+    { "id": "N24", "indicatorId": "I18", "name": "Preparar una guía breve de normas sanitarias con una evaluación de ingreso.", "responsible": "Recursos humanos", "years": [true, true, false], "selected": false },
+    { "id": "N25", "indicatorId": "I19", "name": "Medir la espera por mesa y ofrecer una cortesía si se supera el tiempo garantizado.", "responsible": "Atención en salón", "years": [true, true, true], "selected": false }
   ]
 }

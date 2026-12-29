@@ -27,6 +27,13 @@ describe('Datos de ejemplo', () => {
     expect(new Set(plan.strategies.flatMap((s) => s.quadrants))).toEqual(new Set(quadrants));
   });
 
+  it('cada cuadrante tiene al menos 3 estrategias, sin contar dos veces las compartidas', () => {
+    for (const q of quadrants) {
+      const count = plan.strategies.filter((s) => s.quadrants[0] === q).length;
+      expect(count, q).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it('los ids y los códigos no se repiten', () => {
     const lists: (string | number)[][] = [
       catalog.objectives.map((o) => o.code),
