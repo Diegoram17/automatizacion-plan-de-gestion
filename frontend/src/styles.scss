@@ -45,3 +45,71 @@ button.primary {
 button.primary:hover:not(:disabled) {
   background: var(--primary-hover);
 }
+
+// Color de cada tipo de factor.
+.type-F {
+  --type-color: #1f6f5c;
+}
+
+.type-D {
+  --type-color: #b54a3c;
+}
+
+.type-O {
+  --type-color: #2f5d9e;
+}
+
+.type-A {
+  --type-color: #b7791f;
+}
+
+// Textos de cada paso.
+.intro {
+  margin-top: 0;
+}
+
+.hint {
+  margin-top: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+// Tarjetas para elegir elementos.
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: #fff;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.card:hover {
+  border-color: var(--primary);
+}
+
+.card.selected {
+  border-color: var(--primary);
+  background: #e8f3ef;
+}
+
+.check {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.2rem;
+  border: 2px solid var(--border);
+  border-radius: 0.25rem;
+}
+
+.card.selected .check {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.code {
+  margin-right: 0.25rem;
+}

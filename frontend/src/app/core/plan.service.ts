@@ -7,12 +7,37 @@ import { readSaved, writeSaved } from './storage';
 /** Copia nueva del plan de ejemplo, para no modificar el original. */
 const examplePlan = () => structuredClone(template) as PlanData;
 
+/** Agrega al final los elementos del ejemplo que faltan en la lista guardada. */
+function addMissing<T extends { id: string }>(saved: T[], example: T[]): T[] {
+  const ids = new Set(saved.map((item) => item.id));
+  return [...saved, ...example.filter((item) => !ids.has(item.id))];
+}
+
+/** Plan guardado con lo que se haya sumado al ejemplo después; no cambia lo ya elegido. */
+function withNewItems(saved: PlanData): PlanData {
+  const example = examplePlan();
+  return {
+    ...saved,
+    factors: addMissing(saved.factors, example.factors),
+    strategies: addMissing(saved.strategies, example.strategies),
+    objectives: addMissing(saved.objectives, example.objectives),
+    indicators: addMissing(saved.indicators, example.indicators),
+    initiatives: addMissing(saved.initiatives, example.initiatives),
+  };
+}
+
+/** Plan inicial: el guardado, si existe, o el de ejemplo. */
+function initialPlan(): PlanData {
+  const saved = readSaved();
+  return saved ? withNewItems(saved.plan) : examplePlan();
+}
+
 /** Plan en edición. Cada cambio, junto con el avance, se guarda en el navegador. */
 @Injectable({ providedIn: 'root' })
 export class PlanService {
   private readonly stepper = inject(StepperService);
 
-  readonly plan = signal<PlanData>(readSaved()?.plan ?? examplePlan());
+  readonly plan = signal<PlanData>(initialPlan());
 
   constructor() {
     effect(() =>
@@ -24,11 +49,13 @@ export class PlanService {
     );
   }
 
-  /** Marca o desmarca un factor como elegido. */
-  toggleFactor(id: string): void {
+  /** Marca o desmarca un elemento de la lista como elegido. */
+  toggle(list: 'factors' | 'strategies', id: string): void {
     this.plan.update((plan) => ({
       ...plan,
-      factors: plan.factors.map((f) => (f.id === id ? { ...f, selected: !f.selected } : f)),
+      [list]: plan[list].map((item) =>
+        item.id === id ? { ...item, selected: !item.selected } : item,
+      ),
     }));
   }
 

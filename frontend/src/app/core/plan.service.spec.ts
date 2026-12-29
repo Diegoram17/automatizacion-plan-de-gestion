@@ -22,6 +22,19 @@ describe('PlanService', () => {
     expect(TestBed.inject(StepperService).lastStep()).toBe(2);
   });
 
+  it('agrega a un plan guardado los elementos nuevos del ejemplo sin cambiar lo elegido', () => {
+    const old = structuredClone(example);
+    old.strategies = old.strategies.slice(0, 9);
+    old.strategies[0].selected = true;
+    old.indicators = old.indicators.slice(0, 12);
+    old.initiatives = old.initiatives.slice(0, 18);
+    writeSaved({ plan: old, maxReached: 1, lastStep: 1 });
+
+    const expected = structuredClone(example);
+    expected.strategies[0].selected = true;
+    expect(TestBed.inject(PlanService).plan()).toEqual(expected);
+  });
+
   it.each([
     ['JSON inválido', '{roto'],
     ['forma incorrecta', '{"plan": {"factors": "x"}, "maxReached": 1, "lastStep": 0}'],
@@ -40,6 +53,21 @@ describe('PlanService', () => {
     TestBed.tick();
 
     expect(readSaved()?.plan.generalObjective).toBe('Cambiado');
+  });
+
+  it('marca y desmarca solo el elemento indicado', () => {
+    const service = TestBed.inject(PlanService);
+    const selected = () =>
+      [...service.plan().factors, ...service.plan().strategies]
+        .filter((item) => item.selected)
+        .map((item) => item.id);
+
+    service.toggle('factors', 'F1');
+    service.toggle('strategies', 'E01');
+    expect(selected()).toEqual(['F1', 'E01']);
+
+    service.toggle('factors', 'F1');
+    expect(selected()).toEqual(['E01']);
   });
 
   it('reiniciar restaura el plan de ejemplo y el avance', () => {
