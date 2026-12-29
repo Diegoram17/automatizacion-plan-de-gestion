@@ -5,7 +5,7 @@ export type FactorType = 'F' | 'D' | 'O' | 'A';
 export type Quadrant = 'FO' | 'FA' | 'DO' | 'DA';
 
 /** Campos comunes a todos los elementos del plan. */
-interface PlanItem {
+export interface PlanItem {
   id: string;
   selected: boolean;
   /** Marca los elementos creados por el usuario: solo estos se pueden eliminar. */
@@ -55,6 +55,9 @@ export interface Initiative extends PlanItem {
   /** Un valor por cada año del periodo: indica si la iniciativa se ejecuta ese año. */
   years: boolean[];
 }
+
+/** Listas de elementos del plan. */
+export type ListName = 'factors' | 'strategies' | 'objectives' | 'indicators' | 'initiatives';
 
 /** Contenido de un plan de gestión. No incluye el estado de la interfaz. */
 export interface PlanData {

@@ -1,6 +1,6 @@
 import { effect, inject, Injectable, signal } from '@angular/core';
 import template from '../../../public/seed/plan-template.json';
-import { PlanData } from './models/plan-data';
+import { ListName, PlanData, PlanItem } from './models/plan-data';
 import { StepperService } from './stepper.service';
 import { readSaved, writeSaved } from './storage';
 
@@ -50,13 +50,13 @@ export class PlanService {
   }
 
   /** Marca o desmarca un elemento de la lista como elegido. */
-  toggle(list: 'factors' | 'strategies', id: string): void {
-    this.plan.update((plan) => ({
-      ...plan,
-      [list]: plan[list].map((item) =>
-        item.id === id ? { ...item, selected: !item.selected } : item,
-      ),
-    }));
+  toggle(list: Exclude<ListName, 'objectives'>, id: string): void {
+    this.change(list, id, (item) => ({ selected: !item.selected }));
+  }
+
+  /** Cambia algunos campos de un elemento. */
+  update<K extends ListName>(list: K, id: string, changes: Partial<PlanData[K][number]>): void {
+    this.change(list, id, () => changes);
   }
 
   /** Elige una redacción y quita la que hubiera para el mismo objetivo de la organización. */
@@ -76,5 +76,14 @@ export class PlanService {
   reset(): void {
     this.plan.set(examplePlan());
     this.stepper.reset();
+  }
+
+  private change(list: ListName, id: string, changes: (item: PlanItem) => object): void {
+    this.plan.update((plan) => ({
+      ...plan,
+      [list]: (plan[list] as PlanItem[]).map((item) =>
+        item.id === id ? { ...item, ...changes(item) } : item,
+      ),
+    }));
   }
 }
