@@ -1,0 +1,125 @@
+<p class="intro">Elige las estrategias que responden a los factores de tu unidad.</p>
+
+<section class="matrix" aria-label="Matriz FODA cruzada">
+  <h3>Matriz FODA cruzada</h3>
+  <p class="hint">Cada estrategia que eliges abajo aparece en su cuadrante.</p>
+  <div class="matrix-grid">
+    <div class="corner"></div>
+    @for (type of internalTypes; track type) {
+      <ng-container [ngTemplateOutlet]="header" [ngTemplateOutletContext]="{ $implicit: type }" />
+    }
+    @for (external of externalTypes; track external) {
+      <ng-container
+        [ngTemplateOutlet]="header"
+        [ngTemplateOutletContext]="{ $implicit: external }"
+      />
+      @for (internal of internalTypes; track internal) {
+        @let q = quadrant(internal, external);
+        <div class="quadrant" [attr.data-quadrant]="q">
+          <h4>{{ q }} · {{ quadrantNames[q] }}</h4>
+          @if (chosenStrategies(q).length) {
+            <ul>
+              @for (strategy of chosenStrategies(q); track strategy.id) {
+                <li>
+                  <strong>{{ strategy.id }}</strong> {{ strategy.description }}
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="empty">Aún no eliges ninguna.</p>
+          }
+        </div>
+      }
+    }
+  </div>
+</section>
+
+<section class="eligible">
+  <h3>Estrategias para tus factores</h3>
+  <p class="hint">
+    Cruzan al menos un factor interno y uno externo de los que elegiste. Los factores tachados no
+    los elegiste en el paso 1.
+  </p>
+  @for (group of groups(); track group.quadrant) {
+    <div class="group" [attr.data-quadrant]="group.quadrant">
+      <h4>{{ group.quadrant }} · {{ quadrantNames[group.quadrant] }}</h4>
+      <div class="cards">
+        @for (strategy of group.strategies; track strategy.id) {
+          <ng-container
+            [ngTemplateOutlet]="card"
+            [ngTemplateOutletContext]="{ $implicit: strategy }"
+          />
+        }
+      </div>
+    </div>
+  } @empty {
+    <p class="no-strategies">
+      No hay estrategias para tus factores. Puedes agregar una desde la matriz cruzada.
+    </p>
+  }
+</section>
+
+@if (others().length) {
+  <section class="others">
+    <h3>Otras opciones</h3>
+    <p class="hint">No salen del cruce de tus factores, pero también puedes elegirlas.</p>
+    <div class="cards">
+      @for (strategy of others(); track strategy.id) {
+        <ng-container
+          [ngTemplateOutlet]="card"
+          [ngTemplateOutletContext]="{ $implicit: strategy }"
+        />
+      }
+    </div>
+  </section>
+}
+
+<!-- Encabezado de la matriz: un tipo de factor con los elegidos en el paso 1. -->
+<ng-template #header let-type>
+  <div class="axis" [class]="'type-' + type">
+    <h4>{{ factorName(type) }}</h4>
+    <ul>
+      @for (factor of chosenFactors(type); track factor.id) {
+        <li>
+          <strong>{{ factor.id }}</strong> {{ factor.description }}
+        </li>
+      }
+    </ul>
+  </div>
+</ng-template>
+
+<!-- Tarjeta de una estrategia. -->
+<ng-template #card let-strategy>
+  <button
+    type="button"
+    class="card"
+    [class.selected]="strategy.selected"
+    [attr.aria-pressed]="strategy.selected"
+    (click)="toggle(strategy.id)"
+  >
+    <span class="check" aria-hidden="true"></span>
+    <span class="body">
+      <span>
+        <strong class="code">{{ strategy.id }}</strong>
+        @for (q of strategy.quadrants; track q) {
+          <span class="tag">{{ q }}</span>
+        }
+      </span>
+      <span>{{ strategy.description }}</span>
+      <span class="detail">
+        <strong>{{ strategy.objectiveCode }}</strong> {{ objectiveOf(strategy) }}
+      </span>
+      @for (factor of factorsOf(strategy); track factor.id) {
+        <span class="detail factor" [class]="'type-' + factor.type">
+          @if (factor.selected) {
+            <strong>{{ factor.id }}</strong> {{ factor.description }}
+          } @else {
+            <s
+              ><strong>{{ factor.id }}</strong> {{ factor.description }}</s
+            >
+          }
+        </span>
+      }
+    </span>
+  </button>
+</ng-template>
