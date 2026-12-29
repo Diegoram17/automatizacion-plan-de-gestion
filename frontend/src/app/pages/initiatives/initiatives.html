@@ -1,0 +1,94 @@
+<p class="intro">
+  Deja al menos una iniciativa por indicador, elige su responsable y marca los años de ejecución.
+</p>
+
+@if (rows().length) {
+  <div class="toolbar">
+    <span class="hint">Desmarca las iniciativas que no vas a ejecutar: quedan tachadas.</span>
+    <label>
+      <input
+        type="checkbox"
+        [checked]="hideDiscarded()"
+        (change)="hideDiscarded.set(!hideDiscarded())"
+      />
+      Ocultar descartadas
+    </label>
+  </div>
+
+  <div class="table-scroll">
+    <table class="work-table">
+      <thead>
+        <tr>
+          <th><span class="visually-hidden">Elegir</span></th>
+          <th class="wide">Iniciativa</th>
+          <th>Responsable</th>
+          @for (year of years; track year) {
+            <th class="center">{{ year }}</th>
+          }
+        </tr>
+      </thead>
+      @for (row of rows(); track row.indicator.id) {
+        <tbody [attr.data-id]="row.indicator.id">
+          <tr class="group-row">
+            <th [attr.colspan]="years.length + 3" scope="rowgroup">
+              <div class="group-head">
+                <div>
+                  <strong>{{ row.indicator.id }}</strong> {{ row.indicator.name }}
+                  <div class="detail">
+                    <strong>{{ row.strategy.id }}</strong> {{ row.strategy.description }}
+                  </div>
+                </div>
+                <span class="counter" [class.warn]="count(row.initiatives) < 1"
+                  >{{ count(row.initiatives) }} seleccionada(s) · deja al menos 1</span
+                >
+              </div>
+            </th>
+          </tr>
+          @for (item of visible(row.initiatives); track item.id) {
+            <tr class="item" [class.discarded]="!item.selected" [attr.data-id]="item.id">
+              <td>
+                <input
+                  type="checkbox"
+                  [checked]="item.selected"
+                  [attr.aria-label]="'Elegir ' + item.id"
+                  (change)="toggle(item.id)"
+                />
+              </td>
+              <td class="text">
+                <strong>{{ item.id }}</strong> {{ item.name }}
+              </td>
+              <td>
+                <select
+                  class="unit"
+                  [disabled]="!item.selected"
+                  [attr.aria-label]="'Responsable de ' + item.id"
+                  (change)="setResponsible(item.id, $event)"
+                >
+                  <option value="" [selected]="!item.responsible">Elegir</option>
+                  @for (unit of units; track unit.id) {
+                    <option [value]="unit.name" [selected]="unit.name === item.responsible">
+                      {{ unit.name }}
+                    </option>
+                  }
+                </select>
+              </td>
+              @for (year of years; track year; let i = $index) {
+                <td class="center">
+                  <input
+                    type="checkbox"
+                    [checked]="item.years[i]"
+                    [disabled]="!item.selected"
+                    [attr.aria-label]="'Ejecutar ' + item.id + ' en ' + year"
+                    (change)="toggleYear(item, i)"
+                  />
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      }
+    </table>
+  </div>
+} @else {
+  <p class="hint">Aún no eliges indicadores. Vuelve al paso 4 para elegir al menos uno.</p>
+}
