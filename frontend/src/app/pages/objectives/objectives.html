@@ -1,0 +1,50 @@
+<p class="intro">
+  Elige cómo se redacta el objetivo de tu unidad para cada objetivo de la organización.
+</p>
+
+<section class="general">
+  <h3>Objetivo general de la unidad</h3>
+  <p>{{ generalObjective() }}</p>
+</section>
+
+<section>
+  <h3>Objetivos de la unidad</h3>
+  <p class="hint">Elige una redacción por fila. Si eliges otra, reemplaza a la anterior.</p>
+  @for (row of rows(); track row.target.code) {
+    <div class="row" [attr.data-code]="row.target.code">
+      <div>
+        <h4>Objetivo de la organización</h4>
+        <p>
+          <strong>{{ row.target.code }}</strong> {{ row.target.description }}
+        </p>
+        <span class="perspective">{{ row.target.perspective }}</span>
+      </div>
+      <div class="strategies">
+        <h4>Estrategias elegidas</h4>
+        <ul>
+          @for (strategy of row.strategies; track strategy.id) {
+            <li>
+              <strong>{{ strategy.id }}</strong> {{ strategy.description }}
+            </li>
+          }
+        </ul>
+      </div>
+      <fieldset>
+        <legend>Objetivo de la unidad para {{ row.target.code }}</legend>
+        @for (option of row.options; track option.id) {
+          <label class="card" [class.selected]="option.selected">
+            <input
+              type="radio"
+              [name]="row.target.code"
+              [checked]="option.selected"
+              (change)="choose(option.id)"
+            />
+            {{ option.description }}
+          </label>
+        }
+      </fieldset>
+    </div>
+  } @empty {
+    <p class="empty">Aún no eliges estrategias. Vuelve al paso 2 para elegir al menos una.</p>
+  }
+</section>

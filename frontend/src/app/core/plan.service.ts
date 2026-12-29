@@ -59,6 +59,19 @@ export class PlanService {
     }));
   }
 
+  /** Elige una redacción y quita la que hubiera para el mismo objetivo de la organización. */
+  chooseObjective(id: string): void {
+    this.plan.update((plan) => {
+      const code = plan.objectives.find((o) => o.id === id)?.objectiveCode;
+      return {
+        ...plan,
+        objectives: plan.objectives.map((o) =>
+          o.objectiveCode === code ? { ...o, selected: o.id === id } : o,
+        ),
+      };
+    });
+  }
+
   /** Vuelve al plan de ejemplo y al paso 1. */
   reset(): void {
     this.plan.set(examplePlan());
