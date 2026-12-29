@@ -70,6 +70,16 @@ describe('PlanService', () => {
     expect(selected()).toEqual(['E01']);
   });
 
+  it('elige una sola redacción por objetivo de la organización', () => {
+    const service = TestBed.inject(PlanService);
+
+    // OB01 y OB02 son de OER01; OB03, de OER02.
+    ['OB01', 'OB03', 'OB02'].forEach((id) => service.chooseObjective(id));
+
+    const selected = service.plan().objectives.filter((o) => o.selected);
+    expect(selected.map((o) => o.id)).toEqual(['OB02', 'OB03']);
+  });
+
   it('reiniciar restaura el plan de ejemplo y el avance', () => {
     writeSaved({ plan: { ...example, generalObjective: 'Mi objetivo' }, maxReached: 3, lastStep: 2 });
     const service = TestBed.inject(PlanService);
