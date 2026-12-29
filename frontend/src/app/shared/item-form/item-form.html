@@ -1,0 +1,76 @@
+@if (removing()) {
+  <app-dialog
+    [heading]="'¿Eliminar ' + request().item.id + '?'"
+    confirmText="Eliminar"
+    (closed)="removing.set(false)"
+    (confirmed)="remove()"
+  >
+    <p>{{ removeNote() }}</p>
+  </app-dialog>
+} @else {
+  <app-dialog [heading]="heading()" confirmText="Guardar" (closed)="close()" (confirmed)="save()">
+    @for (field of fields(); track field.key) {
+      @switch (field.kind) {
+        @case ('area') {
+          <label class="field">
+            {{ field.label }}
+            <textarea
+              rows="3"
+              [value]="text(field.key)"
+              (input)="set(field.key, $any($event.target).value)"
+            ></textarea>
+          </label>
+        }
+        @case ('text') {
+          <label class="field">
+            {{ field.label }}
+            <input
+              type="text"
+              [value]="text(field.key)"
+              (input)="set(field.key, $any($event.target).value)"
+            />
+          </label>
+        }
+        @case ('objective') {
+          <label class="field">
+            {{ field.label }}
+            <select (change)="set(field.key, $any($event.target).value)">
+              @for (objective of objectives; track objective.code) {
+                <option [value]="objective.code" [selected]="objective.code === text(field.key)">
+                  {{ objective.code }} · {{ objective.description }}
+                </option>
+              }
+            </select>
+          </label>
+        }
+        @case ('factors') {
+          <fieldset class="field">
+            <legend>{{ field.label }}</legend>
+            @for (factor of factorOptions(); track factor.id) {
+              <label class="factor">
+                <input
+                  type="checkbox"
+                  [checked]="hasFactor(factor.id)"
+                  (change)="toggleFactor(factor.id)"
+                />
+                <span>
+                  <strong>{{ factor.id }}</strong> {{ factor.description }}
+                </span>
+              </label>
+            } @empty {
+              <p class="hint">Elige factores en el paso 1 para poder cruzarlos.</p>
+            }
+          </fieldset>
+        }
+      }
+    }
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+    @if (canRemove()) {
+      <button type="button" extraAction class="remove" (click)="removing.set(true)">
+        Eliminar
+      </button>
+    }
+  </app-dialog>
+}

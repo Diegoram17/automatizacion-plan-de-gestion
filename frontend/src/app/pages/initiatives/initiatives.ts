@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { CATALOG, PERIOD_YEARS } from '../../core/catalog';
+import { EditorService } from '../../core/editor.service';
 import { Initiative } from '../../core/models/plan-data';
 import { indicatorRows } from '../../core/plan-rows';
 import { PlanService } from '../../core/plan.service';
@@ -12,6 +13,7 @@ import { countSelected } from '../indicators/indicators-check';
 })
 export class InitiativesPage {
   private readonly planService = inject(PlanService);
+  protected readonly editor = inject(EditorService);
 
   protected readonly years = PERIOD_YEARS;
   protected readonly units = CATALOG.units;

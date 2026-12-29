@@ -6,7 +6,7 @@ Sirve a cualquier unidad que deba alinear su plan con los objetivos de una organ
 
 **Demo:** https://automatizacion-plan-de-gestion.vercel.app
 
-> **Estado:** en desarrollo (hito 2). Ya funcionan la navegación por los 6 pasos, el guardado del avance en el navegador y la elección de factores FODA.
+> **Estado:** en desarrollo (hito 2). Ya funcionan los pasos 1 a 5 del taller, con edición de textos, elementos propios y guardado del avance en el navegador.
 
 ## Cómo funciona
 

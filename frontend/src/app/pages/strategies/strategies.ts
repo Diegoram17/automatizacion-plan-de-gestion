@@ -1,6 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { CATALOG } from '../../core/catalog';
+import { EditorService } from '../../core/editor.service';
 import { Factor, FactorType, Quadrant, Strategy } from '../../core/models/plan-data';
 import { PlanService } from '../../core/plan.service';
 import { FACTOR_NAMES, selectedFactors } from '../foda/foda-check';
@@ -15,6 +16,7 @@ import { isEligible, QUADRANT_NAMES, quadrantOf, QUADRANTS } from './strategies-
 })
 export class StrategiesPage {
   private readonly planService = inject(PlanService);
+  protected readonly editor = inject(EditorService);
   private readonly plan = this.planService.plan;
 
   protected readonly internalTypes: FactorType[] = ['F', 'D'];

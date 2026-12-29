@@ -74,7 +74,23 @@ button.primary:hover:not(:disabled) {
   font-size: 0.9rem;
 }
 
-// Tarjetas para elegir elementos.
+// Tarjetas para elegir elementos, con el lápiz en la esquina.
+.card-box {
+  position: relative;
+}
+
+.card-box .card {
+  width: 100%;
+  height: 100%;
+  padding-right: 2.75rem;
+}
+
+.card-box .pencil {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+}
+
 .card {
   display: flex;
   align-items: flex-start;
@@ -112,6 +128,29 @@ button.primary:hover:not(:disabled) {
 
 .code {
   margin-right: 0.25rem;
+}
+
+// Botones para editar y agregar.
+.pencil {
+  padding: 0.1rem 0.45rem;
+  border-color: transparent;
+  background: transparent;
+}
+
+.pencil:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.add {
+  padding: 0.35rem 0.75rem;
+  border-style: dashed;
+  color: var(--primary);
+  font-size: 0.85rem;
+}
+
+.add:hover {
+  border-color: var(--primary);
 }
 
 // Tablas de los pasos 4 y 5.

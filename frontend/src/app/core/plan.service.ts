@@ -1,6 +1,7 @@
 import { effect, inject, Injectable, signal } from '@angular/core';
 import template from '../../../public/seed/plan-template.json';
-import { ListName, PlanData, PlanItem } from './models/plan-data';
+import { Factor, ListName, PlanData, PlanItem } from './models/plan-data';
+import { newId, removeItem } from './plan-edits';
 import { StepperService } from './stepper.service';
 import { readSaved, writeSaved } from './storage';
 
@@ -57,6 +58,23 @@ export class PlanService {
   /** Cambia algunos campos de un elemento. */
   update<K extends ListName>(list: K, id: string, changes: Partial<PlanData[K][number]>): void {
     this.change(list, id, () => changes);
+  }
+
+  /** Agrega un elemento propio con un código nuevo. Una redacción de objetivo queda elegida. */
+  add(list: ListName, item: Record<string, unknown>): void {
+    const id = newId(this.plan(), list, (item as Partial<Factor>).type);
+    this.plan.update((plan) => ({
+      ...plan,
+      [list]: [...plan[list], { ...item, id, custom: true }],
+    }));
+    if (list === 'objectives') {
+      this.chooseObjective(id);
+    }
+  }
+
+  /** Elimina un elemento propio y lo que depende de él. */
+  remove(list: ListName, id: string): void {
+    this.plan.update((plan) => removeItem(plan, list, id));
   }
 
   /** Elige una redacción y quita la que hubiera para el mismo objetivo de la organización. */

@@ -13,7 +13,9 @@
         @if (selected(type).length) {
           <ul>
             @for (factor of selected(type); track factor.id) {
-              <li><strong>{{ factor.id }}</strong> {{ factor.description }}</li>
+              <li>
+                <strong>{{ factor.id }}</strong> {{ factor.description }}
+              </li>
             }
           </ul>
         } @else {
@@ -32,20 +34,33 @@
       <div class="column">
         <h4 [class]="'type-' + type">{{ names[type] }}</h4>
         @for (factor of factors()[type]; track factor.id) {
-          <button
-            type="button"
-            class="card"
-            [class.selected]="factor.selected"
-            [attr.aria-pressed]="factor.selected"
-            (click)="toggle(factor.id)"
-          >
-            <span class="check" aria-hidden="true"></span>
-            <span>
-              <strong class="code">{{ factor.id }}</strong>
-              {{ factor.description }}
-            </span>
-          </button>
+          <div class="card-box">
+            <button
+              type="button"
+              class="card"
+              [class.selected]="factor.selected"
+              [attr.aria-pressed]="factor.selected"
+              (click)="toggle(factor.id)"
+            >
+              <span class="check" aria-hidden="true"></span>
+              <span>
+                <strong class="code">{{ factor.id }}</strong>
+                {{ factor.description }}
+              </span>
+            </button>
+            <button
+              type="button"
+              class="pencil"
+              [attr.aria-label]="'Editar ' + factor.id"
+              (click)="editor.edit('factors', factor.id)"
+            >
+              ✎
+            </button>
+          </div>
         }
+        <button type="button" class="add" (click)="editor.add('factors', { type })">
+          + Agregar
+        </button>
       </div>
     }
   </div>

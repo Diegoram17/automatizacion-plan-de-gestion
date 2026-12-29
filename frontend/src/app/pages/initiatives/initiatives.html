@@ -25,12 +25,13 @@
           @for (year of years; track year) {
             <th class="center">{{ year }}</th>
           }
+          <th><span class="visually-hidden">Editar</span></th>
         </tr>
       </thead>
       @for (row of rows(); track row.indicator.id) {
         <tbody [attr.data-id]="row.indicator.id">
           <tr class="group-row">
-            <th [attr.colspan]="years.length + 3" scope="rowgroup">
+            <th [attr.colspan]="years.length + 4" scope="rowgroup">
               <div class="group-head">
                 <div>
                   <strong>{{ row.indicator.id }}</strong> {{ row.indicator.name }}
@@ -83,8 +84,29 @@
                   />
                 </td>
               }
+              <td>
+                <button
+                  type="button"
+                  class="pencil"
+                  [attr.aria-label]="'Editar ' + item.id"
+                  (click)="editor.edit('initiatives', item.id)"
+                >
+                  ✎
+                </button>
+              </td>
             </tr>
           }
+          <tr>
+            <td [attr.colspan]="years.length + 4">
+              <button
+                type="button"
+                class="add"
+                (click)="editor.add('initiatives', { indicatorId: row.indicator.id })"
+              >
+                + Agregar iniciativa
+              </button>
+            </td>
+          </tr>
         </tbody>
       }
     </table>

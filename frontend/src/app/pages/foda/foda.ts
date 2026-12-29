@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
+import { EditorService } from '../../core/editor.service';
 import { Factor, FactorType } from '../../core/models/plan-data';
 import { PlanService } from '../../core/plan.service';
 import { FACTOR_NAMES, FACTOR_TYPES } from './foda-check';
@@ -11,6 +12,7 @@ import { FACTOR_NAMES, FACTOR_TYPES } from './foda-check';
 })
 export class FodaPage {
   private readonly planService = inject(PlanService);
+  protected readonly editor = inject(EditorService);
 
   protected readonly types = FACTOR_TYPES;
   protected readonly names = FACTOR_NAMES;

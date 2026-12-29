@@ -28,6 +28,9 @@
           } @else {
             <p class="empty">Aún no eliges ninguna.</p>
           }
+          <button type="button" class="add" (click)="editor.add('strategies', { quadrants: [q] })">
+            + Agregar estrategia {{ q }}
+          </button>
         </div>
       }
     }
@@ -90,36 +93,46 @@
 
 <!-- Tarjeta de una estrategia. -->
 <ng-template #card let-strategy>
-  <button
-    type="button"
-    class="card"
-    [class.selected]="strategy.selected"
-    [attr.aria-pressed]="strategy.selected"
-    (click)="toggle(strategy.id)"
-  >
-    <span class="check" aria-hidden="true"></span>
-    <span class="body">
-      <span>
-        <strong class="code">{{ strategy.id }}</strong>
-        @for (q of strategy.quadrants; track q) {
-          <span class="tag">{{ q }}</span>
-        }
-      </span>
-      <span>{{ strategy.description }}</span>
-      <span class="detail">
-        <strong>{{ strategy.objectiveCode }}</strong> {{ objectiveOf(strategy) }}
-      </span>
-      @for (factor of factorsOf(strategy); track factor.id) {
-        <span class="detail factor" [class]="'type-' + factor.type">
-          @if (factor.selected) {
-            <strong>{{ factor.id }}</strong> {{ factor.description }}
-          } @else {
-            <s
-              ><strong>{{ factor.id }}</strong> {{ factor.description }}</s
-            >
+  <div class="card-box">
+    <button
+      type="button"
+      class="card"
+      [class.selected]="strategy.selected"
+      [attr.aria-pressed]="strategy.selected"
+      (click)="toggle(strategy.id)"
+    >
+      <span class="check" aria-hidden="true"></span>
+      <span class="body">
+        <span>
+          <strong class="code">{{ strategy.id }}</strong>
+          @for (q of strategy.quadrants; track q) {
+            <span class="tag">{{ q }}</span>
           }
         </span>
-      }
-    </span>
-  </button>
+        <span>{{ strategy.description }}</span>
+        <span class="detail">
+          <strong>{{ strategy.objectiveCode }}</strong> {{ objectiveOf(strategy) }}
+        </span>
+        @for (factor of factorsOf(strategy); track factor.id) {
+          <span class="detail factor" [class]="'type-' + factor.type">
+            @if (factor.selected) {
+              <strong>{{ factor.id }}</strong> {{ factor.description }}
+            } @else {
+              <s
+                ><strong>{{ factor.id }}</strong> {{ factor.description }}</s
+              >
+            }
+          </span>
+        }
+      </span>
+    </button>
+    <button
+      type="button"
+      class="pencil"
+      [attr.aria-label]="'Editar ' + strategy.id"
+      (click)="editor.edit('strategies', strategy.id)"
+    >
+      ✎
+    </button>
+  </div>
 </ng-template>

@@ -3,6 +3,7 @@ import { Component, input, output } from '@angular/core';
 /**
  * Ventana modal con un título y un contenido proyectado.
  * Con `confirmText` muestra "Cancelar" y el botón de confirmar; sin él, solo "Entendido".
+ * Un botón con el atributo `extraAction` se muestra a la izquierda de los demás.
  */
 @Component({
   selector: 'app-dialog',
