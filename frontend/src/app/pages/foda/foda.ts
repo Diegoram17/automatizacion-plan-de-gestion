@@ -29,6 +29,6 @@ export class FodaPage {
   }
 
   protected toggle(id: string): void {
-    this.planService.toggleFactor(id);
+    this.planService.toggle('factors', id);
   }
 }
