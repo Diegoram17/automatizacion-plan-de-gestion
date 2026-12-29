@@ -1,5 +1,6 @@
 import { inject, InjectionToken } from '@angular/core';
 import { fodaCheck } from '../pages/foda/foda-check';
+import { indicatorsCheck } from '../pages/indicators/indicators-check';
 import { objectivesCheck } from '../pages/objectives/objectives-check';
 import { strategiesCheck } from '../pages/strategies/strategies-check';
 import { PlanService } from './plan.service';
@@ -29,7 +30,7 @@ export const STEP_CHECKS = new InjectionToken<Record<StepPath, StepCheck>>('STEP
       foda: fodaCheck(plan),
       estrategias: strategiesCheck(plan),
       objetivos: objectivesCheck(plan),
-      indicadores: empty,
+      indicadores: indicatorsCheck(plan),
       iniciativas: empty,
       'cuadro-de-mando': empty,
     };

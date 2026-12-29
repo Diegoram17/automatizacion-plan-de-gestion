@@ -1,0 +1,126 @@
+<p class="intro">
+  Deja 1 o 2 indicadores por estrategia y completa su tipo, línea base, metas y responsable.
+</p>
+
+@if (rows().length) {
+  <div class="toolbar">
+    <span class="hint">Desmarca los indicadores que no vas a usar: quedan tachados.</span>
+    <label>
+      <input
+        type="checkbox"
+        [checked]="hideDiscarded()"
+        (change)="hideDiscarded.set(!hideDiscarded())"
+      />
+      Ocultar descartadas
+    </label>
+  </div>
+
+  <div class="table-scroll">
+    <table class="work-table">
+      <thead>
+        <tr>
+          <th><span class="visually-hidden">Elegir</span></th>
+          <th class="wide">Indicador, fórmula y unidad</th>
+          <th>Tipo</th>
+          <th>Línea base</th>
+          @for (year of years; track year) {
+            <th>Meta {{ year }}</th>
+          }
+          <th>Responsable</th>
+        </tr>
+      </thead>
+      @for (row of rows(); track row.strategy.id) {
+        <tbody [attr.data-id]="row.strategy.id">
+          <tr class="group-row">
+            <th [attr.colspan]="years.length + 5" scope="rowgroup">
+              <div class="group-head">
+                <div>
+                  <strong>{{ row.strategy.id }}</strong> {{ row.strategy.description }}
+                  <div class="detail">
+                    <strong>{{ row.target.code }}</strong> {{ row.target.description }}
+                  </div>
+                  <div class="detail">
+                    <strong>Objetivo de la unidad:</strong> {{ row.objective?.description ?? '—' }}
+                  </div>
+                </div>
+                <span
+                  class="counter"
+                  [class.warn]="count(row.indicators) < 1 || count(row.indicators) > 2"
+                  >{{ count(row.indicators) }} seleccionado(s) · elige 1 o 2</span
+                >
+              </div>
+            </th>
+          </tr>
+          @for (item of visible(row.indicators); track item.id) {
+            <tr class="item" [class.discarded]="!item.selected" [attr.data-id]="item.id">
+              <td>
+                <input
+                  type="checkbox"
+                  [checked]="item.selected"
+                  [attr.aria-label]="'Elegir ' + item.id"
+                  (change)="toggle(item.id)"
+                />
+              </td>
+              <td class="text">
+                <strong>{{ item.id }}</strong> {{ item.name }}
+                <div class="detail">{{ item.formula }}</div>
+                <div class="detail">Unidad: {{ item.unit || '—' }}</div>
+              </td>
+              <td>
+                <select
+                  [disabled]="!item.selected"
+                  [attr.aria-label]="'Tipo de ' + item.id"
+                  (change)="set(item.id, 'type', $event)"
+                >
+                  <option value="" [selected]="!item.type">Elegir</option>
+                  @for (type of types; track type) {
+                    <option [value]="type" [selected]="type === item.type">{{ type }}</option>
+                  }
+                </select>
+              </td>
+              <td>
+                <input
+                  type="text"
+                  [value]="item.baseline"
+                  [title]="item.baseline"
+                  [disabled]="!item.selected"
+                  [attr.aria-label]="'Línea base de ' + item.id"
+                  (change)="set(item.id, 'baseline', $event)"
+                />
+              </td>
+              @for (year of years; track year; let i = $index) {
+                <td>
+                  <input
+                    type="text"
+                    [value]="item.targets[i]"
+                    [title]="item.targets[i]"
+                    [disabled]="!item.selected"
+                    [attr.aria-label]="'Meta ' + year + ' de ' + item.id"
+                    (change)="setTarget(item, i, $event)"
+                  />
+                </td>
+              }
+              <td>
+                <select
+                  class="unit"
+                  [disabled]="!item.selected"
+                  [attr.aria-label]="'Responsable de ' + item.id"
+                  (change)="set(item.id, 'responsible', $event)"
+                >
+                  <option value="" [selected]="!item.responsible">Elegir</option>
+                  @for (unit of units; track unit.id) {
+                    <option [value]="unit.name" [selected]="unit.name === item.responsible">
+                      {{ unit.name }}
+                    </option>
+                  }
+                </select>
+              </td>
+            </tr>
+          }
+        </tbody>
+      }
+    </table>
+  </div>
+} @else {
+  <p class="hint">Aún no eliges estrategias. Vuelve al paso 2 para elegir al menos una.</p>
+}
