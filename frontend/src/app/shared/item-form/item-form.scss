@@ -1,0 +1,53 @@
+.field {
+  display: block;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+textarea,
+input[type='text'],
+select {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  font: inherit;
+  font-weight: 400;
+}
+
+textarea {
+  resize: vertical;
+}
+
+fieldset {
+  min-width: 0;
+  max-height: 14rem;
+  overflow: auto;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+}
+
+.factor {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.factor strong {
+  margin-right: 0.25rem;
+}
+
+.error {
+  color: #b54a3c;
+}
+
+// Separado a la izquierda de Cancelar y Guardar.
+.remove {
+  margin-right: auto;
+  color: #b54a3c;
+}

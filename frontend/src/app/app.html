@@ -8,6 +8,10 @@
   </app-stepper>
 </main>
 
+@if (editing(); as request) {
+  <app-item-form [request]="request" />
+}
+
 @if (confirmingReset()) {
   <app-dialog
     heading="¿Reiniciar el plan?"

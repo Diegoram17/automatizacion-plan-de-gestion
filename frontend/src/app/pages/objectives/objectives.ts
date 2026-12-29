@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
+import { EditorService } from '../../core/editor.service';
 import { PlanService } from '../../core/plan.service';
 import { objectiveRows } from './objectives-check';
 
@@ -10,6 +11,7 @@ import { objectiveRows } from './objectives-check';
 })
 export class ObjectivesPage {
   private readonly planService = inject(PlanService);
+  protected readonly editor = inject(EditorService);
 
   protected readonly generalObjective = computed(() => this.planService.plan().generalObjective);
   protected readonly rows = computed(() => objectiveRows(this.planService.plan()));

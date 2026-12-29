@@ -32,16 +32,33 @@
       <fieldset>
         <legend>Objetivo de la unidad para {{ row.target.code }}</legend>
         @for (option of row.options; track option.id) {
-          <label class="card" [class.selected]="option.selected">
-            <input
-              type="radio"
-              [name]="row.target.code"
-              [checked]="option.selected"
-              (change)="choose(option.id)"
-            />
-            {{ option.description }}
-          </label>
+          <div class="card-box">
+            <label class="card" [class.selected]="option.selected">
+              <input
+                type="radio"
+                [name]="row.target.code"
+                [checked]="option.selected"
+                (change)="choose(option.id)"
+              />
+              {{ option.description }}
+            </label>
+            <button
+              type="button"
+              class="pencil"
+              [attr.aria-label]="'Editar redacción ' + option.id"
+              (click)="editor.edit('objectives', option.id)"
+            >
+              ✎
+            </button>
+          </div>
         }
+        <button
+          type="button"
+          class="add"
+          (click)="editor.add('objectives', { objectiveCode: row.target.code })"
+        >
+          + Agregar redacción
+        </button>
       </fieldset>
     </div>
   } @empty {

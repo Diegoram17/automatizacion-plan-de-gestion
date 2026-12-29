@@ -27,12 +27,13 @@
             <th>Meta {{ year }}</th>
           }
           <th>Responsable</th>
+          <th><span class="visually-hidden">Editar</span></th>
         </tr>
       </thead>
       @for (row of rows(); track row.strategy.id) {
         <tbody [attr.data-id]="row.strategy.id">
           <tr class="group-row">
-            <th [attr.colspan]="years.length + 5" scope="rowgroup">
+            <th [attr.colspan]="years.length + 6" scope="rowgroup">
               <div class="group-head">
                 <div>
                   <strong>{{ row.strategy.id }}</strong> {{ row.strategy.description }}
@@ -115,8 +116,29 @@
                   }
                 </select>
               </td>
+              <td>
+                <button
+                  type="button"
+                  class="pencil"
+                  [attr.aria-label]="'Editar ' + item.id"
+                  (click)="editor.edit('indicators', item.id)"
+                >
+                  ✎
+                </button>
+              </td>
             </tr>
           }
+          <tr>
+            <td [attr.colspan]="years.length + 6">
+              <button
+                type="button"
+                class="add"
+                (click)="editor.add('indicators', { strategyId: row.strategy.id })"
+              >
+                + Agregar indicador
+              </button>
+            </td>
+          </tr>
         </tbody>
       }
     </table>
