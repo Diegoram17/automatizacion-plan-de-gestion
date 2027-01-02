@@ -6,7 +6,7 @@ Sirve a cualquier unidad que deba alinear su plan con los objetivos de una organ
 
 **Demo:** https://automatizacion-plan-de-gestion.vercel.app
 
-> **Estado:** en desarrollo (hito 2). Ya funcionan la página de inicio y los 6 pasos del taller, con edición de textos, elementos propios, guardado del avance en el navegador y descarga del plan en Excel.
+> **Estado:** en desarrollo. El hito 2 está terminado: ya funcionan la página de inicio y los 6 pasos del taller, con edición de textos, elementos propios, guardado del avance en el navegador y descarga del plan en Excel.
 
 ## Cómo funciona
 
@@ -25,7 +25,7 @@ El taller avanza en 6 pasos. Cada paso se arma con lo elegido en el anterior y n
 |---|---|---|
 | 0 | Repositorio y documentación base | Terminado |
 | 1 | Modelos de datos y datos de ejemplo | Terminado |
-| 2 | Front Angular con guardado en el navegador | En curso |
+| 2 | Front Angular con guardado en el navegador | Terminado |
 | 3 | API y base de datos | Pendiente |
 | 4 | Autenticación | Pendiente |
 | 5 | Conexión entre front y API | Pendiente |
