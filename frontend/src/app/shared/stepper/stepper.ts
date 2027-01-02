@@ -2,14 +2,14 @@ import { Component, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { ExcelService } from '../../core/export/excel.service';
 import { STEP_CHECKS } from '../../core/step-checks';
 import { StepperService } from '../../core/stepper.service';
 import { STEPS } from '../../core/steps';
 import { Dialog } from '../dialog/dialog';
 
 type Prompt =
-  | { kind: 'errors'; errors: string[] }
-  | { kind: 'confirm'; summary: string; pending: string[] };
+  { kind: 'errors'; errors: string[] } | { kind: 'confirm'; summary: string; pending: string[] };
 
 /** Lista de pasos, contenido del paso actual y botones Anterior y Siguiente. */
 @Component({
@@ -22,6 +22,7 @@ export class Stepper {
   private readonly router = inject(Router);
   private readonly stepper = inject(StepperService);
   private readonly checks = inject(STEP_CHECKS);
+  private readonly excel = inject(ExcelService);
 
   protected readonly steps = STEPS;
   protected readonly maxReached = this.stepper.maxReached;
@@ -59,7 +60,7 @@ export class Stepper {
 
   protected next(): void {
     if (this.isLast()) {
-      // La descarga del plan en Excel llega con la HU-12.
+      this.excel.download();
       return;
     }
     const check = this.checks[STEPS[this.current()].path];
