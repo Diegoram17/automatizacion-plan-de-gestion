@@ -20,7 +20,7 @@ flowchart TB
   subgraph Front
     F[features: un componente por paso] --> S[core: servicios con signals]
     F --> C[shared: componentes reutilizables]
-    F --> X[export: generador de Excel]
+    C --> X[core/export: generador de Excel]
     S --> I[core: interceptor JWT]
   end
   subgraph API
