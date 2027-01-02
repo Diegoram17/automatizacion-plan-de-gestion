@@ -12,6 +12,15 @@ h1 {
   font-size: 1.25rem;
 }
 
+h1 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1 a:hover {
+  color: var(--primary);
+}
+
 main {
   max-width: 72rem;
   margin: 0 auto;
