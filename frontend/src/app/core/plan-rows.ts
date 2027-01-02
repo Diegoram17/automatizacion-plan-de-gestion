@@ -44,3 +44,40 @@ export function indicatorRows(plan: PlanData): IndicatorRow[] {
       })),
   );
 }
+
+/** Fila del cuadro de mando: una por indicador elegido. */
+export interface ScorecardRow {
+  target: StrategicObjective;
+  objective?: Objective;
+  strategy: Strategy;
+  /** Falta si la estrategia todavía no tiene indicadores elegidos. */
+  indicator?: Indicator;
+}
+
+/** Fila del resumen de iniciativas: una por iniciativa elegida. */
+export interface InitiativeRow {
+  strategy: Strategy;
+  indicator: Indicator;
+  /** Falta si el indicador todavía no tiene iniciativas elegidas. */
+  initiative?: Initiative;
+}
+
+/** Los elementos elegidos, o un hueco si no hay ninguno, para que la fila no desaparezca. */
+function selectedOrGap<T extends { selected: boolean }>(items: T[]): (T | undefined)[] {
+  const selected = items.filter((item) => item.selected);
+  return selected.length ? selected : [undefined];
+}
+
+/** Filas del cuadro de mando, solo con lo elegido. */
+export function scorecardRows(plan: PlanData): ScorecardRow[] {
+  return strategyRows(plan).flatMap(({ indicators, ...row }) =>
+    selectedOrGap(indicators).map((indicator) => ({ ...row, indicator })),
+  );
+}
+
+/** Filas del resumen de iniciativas, solo con lo elegido. */
+export function initiativeRows(plan: PlanData): InitiativeRow[] {
+  return indicatorRows(plan).flatMap(({ initiatives, ...row }) =>
+    selectedOrGap(initiatives).map((initiative) => ({ ...row, initiative })),
+  );
+}
