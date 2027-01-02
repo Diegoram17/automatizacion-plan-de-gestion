@@ -1,0 +1,109 @@
+<p class="intro">Revisa el plan completo antes de compartirlo. Solo incluye lo que elegiste.</p>
+
+@if (rows().length) {
+  @if (incompleteSteps().length) {
+    <div class="notice" role="status">
+      <strong>Hay datos sin completar.</strong> Aparecen como "—" y se pueden completar en:
+      <ul>
+        @for (step of incompleteSteps(); track step.path) {
+          <li>
+            <a [routerLink]="['/', step.path]">Paso {{ step.number }}: {{ step.title }}</a>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+
+  <section>
+    <h3 id="scorecard-title">Cuadro de mando integral</h3>
+    <div class="table-scroll" role="region" aria-labelledby="scorecard-title" tabindex="0">
+      <table class="work-table scorecard" aria-labelledby="scorecard-title">
+        <thead>
+          <tr>
+            <th>Perspectiva</th>
+            <th>Objetivo de la organización</th>
+            <th>Objetivo de la unidad</th>
+            <th>Estrategia</th>
+            <th>Indicador</th>
+            <th class="center">Línea base</th>
+            @for (year of years; track year) {
+              <th class="center">Meta {{ year }}</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows(); track $index) {
+            <tr>
+              @if (row.spans.perspective; as span) {
+                <td class="perspective" [attr.rowspan]="span">{{ row.target.perspective }}</td>
+              }
+              @if (row.spans.objective; as span) {
+                <td [attr.rowspan]="span">
+                  <strong>{{ row.target.code }}</strong> {{ row.target.description }}
+                </td>
+                <td [attr.rowspan]="span">{{ row.objective?.description || '—' }}</td>
+              }
+              @if (row.spans.strategy; as span) {
+                <td [attr.rowspan]="span">
+                  <strong>{{ row.strategy.id }}</strong> {{ row.strategy.description }}
+                </td>
+              }
+              <td>
+                @if (row.indicator; as indicator) {
+                  <strong>{{ indicator.id }}</strong> {{ indicator.name }}
+                  <div class="detail">Unidad: {{ indicator.unit || '—' }}</div>
+                } @else {
+                  —
+                }
+              </td>
+              <td class="center">{{ row.indicator?.baseline || '—' }}</td>
+              @for (year of years; track year; let i = $index) {
+                <td class="center">{{ row.indicator?.targets?.[i] || '—' }}</td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  @if (initiatives().length) {
+    <section>
+      <h3 id="initiatives-title">Iniciativas por indicador</h3>
+      <div class="table-scroll" role="region" aria-labelledby="initiatives-title" tabindex="0">
+        <table class="work-table initiatives" aria-labelledby="initiatives-title">
+          <thead>
+            <tr>
+              <th class="wide">Indicador</th>
+              <th>Iniciativa</th>
+              <th>Responsable</th>
+              <th>Años de ejecución</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of initiatives(); track $index) {
+              <tr>
+                @if (row.span; as span) {
+                  <td [attr.rowspan]="span">
+                    <strong>{{ row.indicator.id }}</strong> {{ row.indicator.name }}
+                  </td>
+                }
+                <td>
+                  @if (row.initiative; as initiative) {
+                    <strong>{{ initiative.id }}</strong> {{ initiative.name }}
+                  } @else {
+                    —
+                  }
+                </td>
+                <td>{{ row.initiative?.responsible || '—' }}</td>
+                <td>{{ row.years || '—' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+} @else {
+  <p class="hint">Aún no eliges estrategias. Vuelve al paso 2 para elegir al menos una.</p>
+}

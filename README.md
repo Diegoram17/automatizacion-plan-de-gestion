@@ -6,7 +6,7 @@ Sirve a cualquier unidad que deba alinear su plan con los objetivos de una organ
 
 **Demo:** https://automatizacion-plan-de-gestion.vercel.app
 
-> **Estado:** en desarrollo (hito 2). Ya funcionan los pasos 1 a 5 del taller, con edición de textos, elementos propios y guardado del avance en el navegador.
+> **Estado:** en desarrollo (hito 2). Ya funcionan los 6 pasos del taller, con edición de textos, elementos propios, guardado del avance en el navegador y descarga del plan en Excel.
 
 ## Cómo funciona
 
@@ -54,7 +54,7 @@ automatizacion-plan-de-gestion/
 ├── frontend/                 # Aplicación Angular
 │   ├── public/seed/          # Datos de ejemplo: catálogo y plantilla del plan
 │   └── src/app/
-│       ├── core/             # Modelos, servicios, guardado y reglas de navegación
+│       ├── core/             # Modelos, servicios, guardado, reglas de navegación y Excel
 │       ├── shared/           # Componentes reutilizables (stepper, diálogo)
 │       └── pages/            # Un componente por paso del taller
 └── docs/                     # Arquitectura y decisiones (ADR)
