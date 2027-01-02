@@ -29,19 +29,25 @@ describe('App', () => {
     await fixture.whenStable();
   };
 
-  it('muestra el título', async () => {
-    const fixture = await start('/');
-    expect((fixture.nativeElement as HTMLElement).querySelector('h1')?.textContent).toContain(
-      'Plan de gestión',
-    );
+  it('abre la página de inicio sin el stepper ni "Reiniciar plan"', async () => {
+    const element = (await start('/')).nativeElement as HTMLElement;
+    expect(element.querySelector('app-home')).not.toBeNull();
+    expect(element.querySelector('app-stepper')).toBeNull();
+    expect(element.textContent).not.toContain('Reiniciar plan');
   });
 
-  it('al abrir la aplicación vuelve al último paso visitado', async () => {
+  it('al recargar un paso sigue en él y ofrece volver al inicio', async () => {
     writeSaved({ plan: template as PlanData, maxReached: 3, lastStep: 2 });
 
-    await start('/');
+    const element = (await start('/objetivos')).nativeElement as HTMLElement;
 
     expect(TestBed.inject(Router).url).toBe('/objetivos');
+    expect(element.querySelector('header a')?.getAttribute('href')).toBe('/');
+  });
+
+  it('una dirección que no existe lleva al inicio', async () => {
+    await start('/no-existe');
+    expect(TestBed.inject(Router).url).toBe('/');
   });
 
   it('"Reiniciar plan" pide confirmación y vuelve al paso 1', async () => {
