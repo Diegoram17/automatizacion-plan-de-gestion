@@ -8,7 +8,7 @@ import { STEPS } from '../../core/steps';
   selector: 'app-home',
   imports: [RouterLink],
   templateUrl: './home.html',
-  styleUrl: './home.scss',
+  styleUrl: './home.css',
 })
 export class HomePage {
   private readonly stepper = inject(StepperService);

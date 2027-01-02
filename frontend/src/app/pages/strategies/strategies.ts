@@ -12,7 +12,7 @@ import { isEligible, QUADRANT_NAMES, quadrantOf, QUADRANTS } from './strategies-
   selector: 'app-strategies',
   imports: [NgTemplateOutlet],
   templateUrl: './strategies.html',
-  styleUrl: './strategies.scss',
+  styleUrl: './strategies.css',
 })
 export class StrategiesPage {
   private readonly planService = inject(PlanService);

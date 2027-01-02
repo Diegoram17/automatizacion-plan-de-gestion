@@ -7,7 +7,7 @@ import { objectiveRows } from './objectives-check';
 @Component({
   selector: 'app-objectives',
   templateUrl: './objectives.html',
-  styleUrl: './objectives.scss',
+  styleUrl: './objectives.css',
 })
 export class ObjectivesPage {
   private readonly planService = inject(PlanService);

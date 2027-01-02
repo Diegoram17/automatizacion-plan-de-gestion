@@ -8,7 +8,7 @@ import { FACTOR_NAMES, FACTOR_TYPES } from './foda-check';
 @Component({
   selector: 'app-foda',
   templateUrl: './foda.html',
-  styleUrl: './foda.scss',
+  styleUrl: './foda.css',
 })
 export class FodaPage {
   private readonly planService = inject(PlanService);
