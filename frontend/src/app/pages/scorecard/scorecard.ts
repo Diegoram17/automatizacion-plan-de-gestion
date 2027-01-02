@@ -11,7 +11,7 @@ import { STEPS } from '../../core/steps';
   selector: 'app-scorecard',
   imports: [RouterLink],
   templateUrl: './scorecard.html',
-  styleUrl: './scorecard.scss',
+  styleUrl: './scorecard.css',
 })
 export class ScorecardPage {
   private readonly planService = inject(PlanService);

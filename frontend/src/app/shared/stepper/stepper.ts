@@ -16,7 +16,7 @@ type Prompt =
   selector: 'app-stepper',
   imports: [RouterLink, Dialog],
   templateUrl: './stepper.html',
-  styleUrl: './stepper.scss',
+  styleUrl: './stepper.css',
 })
 export class Stepper {
   private readonly router = inject(Router);

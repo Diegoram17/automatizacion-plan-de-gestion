@@ -46,7 +46,7 @@ fieldset {
   color: #b54a3c;
 }
 
-// Separado a la izquierda de Cancelar y Guardar.
+/* Separado a la izquierda de Cancelar y Guardar. */
 .remove {
   margin-right: auto;
   color: #b54a3c;

@@ -12,7 +12,7 @@ import { Stepper } from '../../shared/stepper/stepper';
   selector: 'app-workshop',
   imports: [RouterLink, RouterOutlet, Stepper, Dialog, ItemForm],
   templateUrl: './workshop.html',
-  styleUrl: './workshop.scss',
+  styleUrl: './workshop.css',
 })
 export class WorkshopPage {
   private readonly planService = inject(PlanService);

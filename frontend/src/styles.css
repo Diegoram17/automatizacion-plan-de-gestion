@@ -46,7 +46,7 @@ button.primary:hover:not(:disabled) {
   background: var(--primary-hover);
 }
 
-// Color de cada tipo de factor.
+/* Color de cada tipo de factor. */
 .type-F {
   --type-color: #1f6f5c;
 }
@@ -63,7 +63,7 @@ button.primary:hover:not(:disabled) {
   --type-color: #b7791f;
 }
 
-// Textos de cada paso.
+/* Textos de cada paso. */
 .intro {
   margin-top: 0;
 }
@@ -74,7 +74,7 @@ button.primary:hover:not(:disabled) {
   font-size: 0.9rem;
 }
 
-// Tarjetas para elegir elementos, con el lápiz en la esquina.
+/* Tarjetas para elegir elementos, con el lápiz en la esquina. */
 .card-box {
   position: relative;
 }
@@ -130,7 +130,7 @@ button.primary:hover:not(:disabled) {
   margin-right: 0.25rem;
 }
 
-// Botones para editar y agregar.
+/* Botones para editar y agregar. */
 .pencil {
   padding: 0.1rem 0.45rem;
   border-color: transparent;
@@ -153,7 +153,7 @@ button.primary:hover:not(:disabled) {
   border-color: var(--primary);
 }
 
-// Tablas de los pasos 4 y 5.
+/* Tablas de los pasos 4 y 5. */
 .toolbar {
   display: flex;
   flex-wrap: wrap;

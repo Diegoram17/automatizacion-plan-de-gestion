@@ -18,7 +18,7 @@ h3 {
   margin: 0;
 }
 
-// Fila: objetivo de la organización, estrategias y redacciones.
+/* Fila: objetivo de la organización, estrategias y redacciones. */
 .row {
   display: grid;
   grid-template-columns: 1fr 1.25fr 1.5fr;

@@ -21,7 +21,7 @@ h3 {
   color: var(--primary);
 }
 
-// Líneas verticales para distinguir las celdas combinadas.
+/* Líneas verticales para distinguir las celdas combinadas. */
 th,
 td {
   border-left: 1px solid var(--border);

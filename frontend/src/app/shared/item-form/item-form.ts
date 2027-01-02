@@ -64,7 +64,7 @@ const REMOVE_NOTES: Record<ListName, string> = {
   selector: 'app-item-form',
   imports: [Dialog],
   templateUrl: './item-form.html',
-  styleUrl: './item-form.scss',
+  styleUrl: './item-form.css',
 })
 export class ItemForm {
   private readonly editor = inject(EditorService);

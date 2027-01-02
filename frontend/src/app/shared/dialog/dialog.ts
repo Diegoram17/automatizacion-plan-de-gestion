@@ -8,7 +8,7 @@ import { Component, input, output } from '@angular/core';
 @Component({
   selector: 'app-dialog',
   templateUrl: './dialog.html',
-  styleUrl: './dialog.scss',
+  styleUrl: './dialog.css',
   host: { '(document:keydown.escape)': 'closed.emit()' },
 })
 export class Dialog {
