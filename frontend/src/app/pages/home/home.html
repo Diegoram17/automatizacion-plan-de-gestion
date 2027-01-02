@@ -1,0 +1,72 @@
+<main>
+  <section class="hero">
+    <h1>Arma el plan de gestión de tu unidad, del FODA al cuadro de mando</h1>
+    <p>
+      Un taller guiado de 6 pasos para locales, sucursales, áreas o facultades que deben alinear su
+      plan con los objetivos de una organización mayor.
+    </p>
+    <a class="start" [routerLink]="start().link">{{ start().text }}</a>
+    <p class="hint">Tu avance se guarda solo en este navegador.</p>
+  </section>
+
+  <section>
+    <h2>Los 6 pasos</h2>
+    <p>Cada paso se arma con lo que elegiste en el anterior.</p>
+    <ol>
+      @for (step of steps; track step.path; let i = $index) {
+        <li>
+          <span class="number" aria-hidden="true">{{ i + 1 }}</span>
+          <div>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.description }}</p>
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <section>
+    <h2>Lo que obtienes</h2>
+    <p>
+      Un cuadro de mando integral con objetivos, estrategias, indicadores, metas e iniciativas, y el
+      mismo plan en un archivo de Excel para compartirlo y seguir trabajándolo.
+    </p>
+    <div class="table-scroll" role="region" aria-labelledby="sample-title" tabindex="0">
+      <table class="work-table">
+        <caption id="sample-title">
+          Extracto del cuadro de mando (datos de demostración)
+        </caption>
+        <thead>
+          <tr>
+            <th>Perspectiva</th>
+            <th>Objetivo de la unidad</th>
+            <th>Indicador</th>
+            <th class="center">Línea base</th>
+            <th class="center">Meta 2029</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of sample; track row.perspective) {
+            <tr>
+              <th scope="row">{{ row.perspective }}</th>
+              <td>{{ row.objective }}</td>
+              <td>{{ row.indicator }}</td>
+              <td class="center">{{ row.baseline }}</td>
+              <td class="center">{{ row.target }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Incluye datos de demostración</h2>
+    <p>
+      El taller carga un plan de referencia para un local de una franquicia de pollerías: factores
+      FODA, estrategias, objetivos, indicadores e iniciativas ya relacionados entre sí. Puedes
+      editarlos, descartarlos o agregar los tuyos.
+    </p>
+    <a class="start" [routerLink]="start().link">{{ start().text }}</a>
+  </section>
+</main>

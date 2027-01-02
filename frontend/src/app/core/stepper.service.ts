@@ -8,7 +8,7 @@ export class StepperService {
 
   /** Índice del paso más avanzado al que se llegó; solo hasta ahí se puede navegar. */
   readonly maxReached = signal(this.saved?.maxReached ?? 0);
-  /** Índice del último paso visitado; al abrir la aplicación se vuelve a él. */
+  /** Índice del último paso visitado; la página de inicio ofrece continuar en él. */
   readonly lastStep = signal(this.saved?.lastStep ?? 0);
 
   reach(index: number): void {
