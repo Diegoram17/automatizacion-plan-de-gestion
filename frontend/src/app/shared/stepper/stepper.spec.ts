@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { App } from '../../app';
 import { routes } from '../../app.routes';
+import { ExcelService } from '../../core/export/excel.service';
 import { StepCheck, STEP_CHECKS } from '../../core/step-checks';
 import { StepperService } from '../../core/stepper.service';
 
@@ -69,12 +70,16 @@ describe('Stepper', () => {
     expect(dialogText()).toBe('');
   });
 
-  it('cambia "Siguiente" por "Descargar plan en Excel" en el último paso', async () => {
+  it('en el último paso cambia "Siguiente" por la descarga en Excel', async () => {
+    const download = vi.spyOn(TestBed.inject(ExcelService), 'download').mockReturnValue();
     TestBed.inject(StepperService).reach(5);
     await router.navigateByUrl('/cuadro-de-mando');
     await fixture.whenStable();
 
     expect(button('Descargar plan en Excel')).toBeDefined();
     expect(button('Siguiente')).toBeUndefined();
+
+    await click('Descargar plan en Excel');
+    expect(download).toHaveBeenCalledOnce();
   });
 });
